@@ -10,18 +10,25 @@ This folder contains review data required to compute [regional rankings of hidde
 | `list_all_languages.txt` | All 24 supported language codes (source) |
 | `dict_review_languages.txt` | Per-app, per-language vote counts (`voted`, `voted_up`, `voted_down`), as a Python dict literal (source) |
 | `previously_detected_languages.txt` | Per-app review-to-language mappings for 1,246 apps, as a Python dict literal (source) |
-| `data/review_languages.csv` | Vote counts as CSV: `app_id,language,voted,voted_up,voted_down` (generated) |
-| `data/detected_languages.csv.gz` | Review-to-language mappings as gzipped CSV: `app_id,review_id,language` (generated) |
+| `data/review_languages.csv` | Vote counts as CSV: `app_id,language,voted,voted_up,voted_down` (generated locally, not committed) |
+| `data/detected_languages.csv.gz` | Review-to-language mappings as gzipped CSV: `app_id,review_id,language` (generated locally, not committed) |
 | `scripts/build_data.py` | Converts, validates, and recomputes all statistics (standard library only) |
 
 The source `.txt` files are single-line Python dict literals with single quotes, so standard
-data tools (pandas, jq, spreadsheets) cannot read them directly. Use the generated CSVs in
-`data/` instead. Regenerate them with `python3 scripts/build_data.py convert`.
+data tools (pandas, jq, spreadsheets) cannot read them directly. Run
+`python3 scripts/build_data.py convert` to generate CSV versions under `data/`. These files
+are git-ignored and not committed; regenerate them locally after cloning.
 
 Note: `previously_detected_languages.txt` also contains a top-level `has_changed: True`
 metadata flag. It is not an app and is excluded from `data/detected_languages.csv.gz`.
 
 ## Usage
+
+Generate the CSVs first (they are not committed):
+
+```bash
+python3 scripts/build_data.py convert
+```
 
 ```python
 import pandas as pd
